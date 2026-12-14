@@ -1,0 +1,20 @@
+# Dependabot: weekly version updates and security updates of the Bun dependencies.
+# The npm_and_yarn ecosystem cannot read bun.lock, so security updates failed until this file
+# named the bun ecosystem.
+version: 2
+updates:
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: weekly
+      day: tuesday
+      time: "05:23"
+      timezone: Europe/Paris
+    cooldown:
+      default-days: 7
+    groups:
+      bun-minor-and-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: "📦️ build"
+      include: scope
